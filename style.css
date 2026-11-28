@@ -1,0 +1,571 @@
+/* Andrea Cortese / Onyx Track — dark, minimal, experimental, analog.
+   Black, charcoal, muted silver. Restrained type. No dependencies. */
+
+:root {
+  --bg: #0b0b0c;
+  --bg-soft: #141416;
+  --line: #26262a;
+  --text: #e8e6e1;
+  --muted: #9a978f;
+  --faint: #6b6862;
+  --accent: #c9c4b8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--text); }
+
+/* ---------- header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: rgba(11, 11, 12, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-header nav a:hover { color: var(--text); }
+
+/* ---------- layout ---------- */
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--faint);
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+
+h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.section-intro {
+  max-width: 620px;
+  margin: 0 0 2.25rem;
+  color: var(--muted);
+}
+
+.more-link { margin: 1.25rem 0 0; }
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  padding: 7rem 0 6rem;
+  background-color: var(--bg);
+}
+
+/* profile photo as the first-page background, kept black & white */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/hero.jpg");
+  background-size: cover;
+  background-position: center 22%;
+  filter: grayscale(100%);
+}
+
+/* dark overlay so the text stays readable */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(11, 11, 12, 0.88), rgba(11, 11, 12, 0.72) 55%, rgba(11, 11, 12, 0.88));
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.hero h1 {
+  margin: 0.5rem 0 1.5rem;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hero-sub {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--accent);
+}
+
+.hero-brand {
+  margin: 0 0 2.5rem;
+  color: var(--muted);
+}
+
+.hero-brand span {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  color: var(--bg);
+  background: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.btn-ghost {
+  color: var(--text);
+  background: transparent;
+}
+
+/* ---------- cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.5rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.card p { margin: 0 0 1rem; }
+
+.card p:last-child { margin-bottom: 0; }
+
+.meta {
+  color: var(--faint);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
+.text-link {
+  text-decoration: none;
+  border-bottom: 1px solid var(--faint);
+  padding-bottom: 1px;
+}
+
+.text-link:hover { border-color: var(--text); }
+
+/* ---------- media cards (black video / reel previews) ---------- */
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.media-card {
+  display: block;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.media-card:hover { border-color: var(--faint); }
+
+.media-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+.media-card--reel .media-thumb { aspect-ratio: 4 / 5; }
+
+.media-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-play svg {
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.media-card:hover .media-play svg {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.media-body {
+  display: block;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.media-body strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  margin-bottom: 0.25rem;
+}
+
+.media-body small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* ---------- studio ---------- */
+
+.gear {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.gear li {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- contact ---------- */
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.socials a {
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--faint);
+  padding-bottom: 2px;
+}
+
+.socials a:hover { color: var(--text); }
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+.site-footer p { margin: 0.2rem 0; }
+
+.footer-note { letter-spacing: 0.04em; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .site-header { padding: 0.9rem 1.25rem; }
+  main { padding: 0 1.25rem; }
+  .hero { padding: 4rem 0 3.5rem; }
+  .hero-inner { padding: 0 1.25rem; }
+  .section { padding: 3.25rem 0; }
+  .media-grid { grid-template-columns: 1fr; }
+  .reviews-grid { columns: 1; }
+}
+
+/* ---------- listen menu (Apple-style dropdown) ---------- */
+
+.listen-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.listen-btn {
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.listen-btn .chev { transition: transform 0.18s ease; }
+
+.listen-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+.listen-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 20;
+  min-width: 300px;
+  max-width: calc(100vw - 3rem);
+  padding: 6px;
+  background: rgba(28, 28, 30, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.listen-menu.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.menu-item:hover { background: rgba(255, 255, 255, 0.09); }
+
+.menu-item strong {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.menu-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 1px;
+}
+
+.menu-arrow {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.menu-item.is-disabled { opacity: 0.45; }
+
+.menu-item.is-disabled:hover { background: transparent; }
+
+.menu-soon {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+
+.menu-divider {
+  display: block;
+  height: 1px;
+  margin: 6px 10px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- releases ---------- */
+
+.card-feature { margin-bottom: 1.25rem; }
+
+.tag {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.spotify-player {
+  display: block;
+  width: 100%;
+  height: 352px;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+  margin: 0 0 1rem;
+}
+
+.listen-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.singles {
+  margin: 1.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.singles span {
+  color: var(--faint);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-right: 0.75rem;
+}
+
+.subhead {
+  margin: 2.5rem 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+.card--release {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.card--release h3 { margin: 0 0 0.35rem; }
+
+.card--release .release-body { min-width: 0; }
+
+.release-cover {
+  display: block;
+  width: 72px;
+  height: 72px;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* ---------- reviews ---------- */
+
+.reviews-grid {
+  columns: 3;
+  column-gap: 1rem;
+}
+
+.review {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  break-inside: avoid;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.review blockquote { margin: 0 0 0.6rem; }
+
+.review figcaption {
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+
+.review .stars {
+  color: #d4af6a;
+  letter-spacing: 0.1em;
+}
